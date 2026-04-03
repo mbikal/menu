@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import "./index.css";
 
 const pizzaData = [
   {
@@ -48,22 +49,83 @@ const pizzaData = [
 
 
 function App() {
-    return (<
-        div>
-            <h1>Welcome to React!!!!</h1>
-            <Pizza />
-            <Pizza />
+    return (
+        <div className="container">
+            <Header />
+            <Menu />
+            <Footer />
         </div>);
 }
-
-function Pizza() {
+type PizzaProps = {
+    name: string;
+    ingredients: string;
+    photoPath: string;
+    price: number;
+}
+function Pizza(props: PizzaProps) {
     return (
-    <div>
-        <h2>Pizza Spinaci</h2>
-        <p>Tomato, mozarella, spinach, and ricotta cheese</p>
-        <img src = "pizzas/spinaci.jpg" alt="Pizza Spinaci" />
+    <div className="pizza">
+        <img src = {props.photoPath} alt={props.name} />
+        <div className="pizza-info">
+            <h3>{props.name}</h3>
+            <p>{props.ingredients}</p>
+            <span>${props.price + 3}</span>
+        </div>
     </div>)
     ;
+}
+
+function Header() {
+    //const style={color: 'red', fontSize: '48px', textTransform: 'uppercase'};
+    return <header className="header"><h1>Fast React Pizza Co.</h1></header>;
+}
+
+function Menu(){
+
+    return (
+    <main className = "menu">
+        <h2>Our Menu</h2>
+        <Pizza 
+            name = "focaccia"
+            ingredients = "Tomato, mozarella, spinach, and ricotta cheese"
+            photoPath = "pizzas/focaccia.jpg"
+            price={10}
+         />
+         <Pizza 
+            name = "Pizza Spinaci"
+            ingredients = "Tomato, mozarella, spinach, and ricotta cheese"
+            photoPath = "pizzas/spinaci.jpg"
+            price={10}
+         />
+         <Pizza 
+            name = "Pizza Spinaci"
+            ingredients = "Tomato, mozarella, spinach, and ricotta cheese"
+            photoPath = "pizzas/spinaci.jpg"
+            price={10}
+         />
+         <Pizza 
+            name = "Pizza Spinaci"
+            ingredients = "Tomato, mozarella, spinach, and ricotta cheese"
+            photoPath = "pizzas/spinaci.jpg"
+            price={10}
+         />
+    </main>);
+}
+
+function Footer(){
+    const hour = new Date().getHours();
+    console.log(hour);
+    const openHour = 12;
+    const closeHour = 22;
+    const isOpen = hour >= openHour && hour <= closeHour;
+    console.log(isOpen); 
+    //if (hour >= openHour && hour <= closeHour) alert("We're currently open until 22:00. Come visit us or order online."); else alert("Sorry, we're closed. Come back between 12:00 and 22:00.");
+
+    
+    return <footer className="footer">
+        {new Date().toLocaleTimeString()} We 're currently open until 22:00. Come visit us or order online.
+        </footer>;
+    //return React.createElement("footer", null, "We 're currently open until 22:00. Come visit us or order online.");
 }
 
 const root = ReactDOM.createRoot(document.getElementById("root")!);
