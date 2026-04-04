@@ -65,11 +65,11 @@ type PizzaProps = {
 function Pizza(props: PizzaProps) {
     return (
     <div className="pizza">
-        <img src = {props.photoPath} alt={props.name} />
+        <img src = {props.pizzaObject.photoName} alt={props.pizzaObject.name} />
         <div className="pizza-info">
-            <h3>{props.name}</h3>
-            <p>{props.ingredients}</p>
-            <span>${props.price + 3}</span>
+            <h3>{props.pizzaObject.name}</h3>
+            <p>{props.pizzaObject.ingredients}</p>
+            <span>${props.pizzaObject.price + 3}</span>
         </div>
     </div>)
     ;
@@ -81,34 +81,19 @@ function Header() {
 }
 
 function Menu(){
-
+  const pizzas = pizzaData;
+  const numPizzas = pizzas.length;
     return (
     <main className = "menu">
         <h2>Our Menu</h2>
-        <Pizza 
-            name = "focaccia"
-            ingredients = "Tomato, mozarella, spinach, and ricotta cheese"
-            photoPath = "pizzas/focaccia.jpg"
-            price={10}
-         />
-         <Pizza 
-            name = "Pizza Spinaci"
-            ingredients = "Tomato, mozarella, spinach, and ricotta cheese"
-            photoPath = "pizzas/spinaci.jpg"
-            price={10}
-         />
-         <Pizza 
-            name = "Pizza Spinaci"
-            ingredients = "Tomato, mozarella, spinach, and ricotta cheese"
-            photoPath = "pizzas/spinaci.jpg"
-            price={10}
-         />
-         <Pizza 
-            name = "Pizza Spinaci"
-            ingredients = "Tomato, mozarella, spinach, and ricotta cheese"
-            photoPath = "pizzas/spinaci.jpg"
-            price={10}
-         />
+        {numPizzas > 0 ? (<ul className="pizzas">
+            {
+             pizzas.map(
+              (pizza)=> <Pizza pizzaObject={pizza} key={pizza.name} />
+              )
+            };
+        </ul>) : <p>We're still working on our menu. Please come back later.</p>
+        }
     </main>);
 }
 
@@ -116,14 +101,23 @@ function Footer(){
     const hour = new Date().getHours();
     console.log(hour);
     const openHour = 12;
-    const closeHour = 22;
+    const closeHour = 23;
     const isOpen = hour >= openHour && hour <= closeHour;
     console.log(isOpen); 
     //if (hour >= openHour && hour <= closeHour) alert("We're currently open until 22:00. Come visit us or order online."); else alert("Sorry, we're closed. Come back between 12:00 and 22:00.");
 
-    
+    if (!isOpen) return <footer className="footer"><p>Sorry, we're closed. Come back between 12:00 and 22:00.</p></footer>;
     return <footer className="footer">
-        {new Date().toLocaleTimeString()} We 're currently open until 22:00. Come visit us or order online.
+        {isOpen &&
+        <div className="order">
+         <p>
+           We're currently open until 22:00. Come visit us or order online.
+         </p>
+         <button className="btn">
+          Order
+         </button>
+         </div>
+         }
         </footer>;
     //return React.createElement("footer", null, "We 're currently open until 22:00. Come visit us or order online.");
 }
