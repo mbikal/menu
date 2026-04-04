@@ -57,19 +57,23 @@ function App() {
         </div>);
 }
 type PizzaProps = {
-    name: string;
-    ingredients: string;
-    photoPath: string;
-    price: number;
+    pizzaObject: {
+        name: string;
+        ingredients: string;
+        price: number;
+        photoName: string;
+        soldOut: boolean;
+    };
 }
-function Pizza(props: PizzaProps) {
+function Pizza({pizzaObject}: PizzaProps) {
+    //if (pizzaObject.soldOut) return null;
     return (
-    <div className="pizza">
-        <img src = {props.pizzaObject.photoName} alt={props.pizzaObject.name} />
+    <div className= {`pizza ${pizzaObject.soldOut ? 'sold-out' : ''}`}>
+        <img src = {pizzaObject.photoName} alt={pizzaObject.name} />
         <div className="pizza-info">
-            <h3>{props.pizzaObject.name}</h3>
-            <p>{props.pizzaObject.ingredients}</p>
-            <span>${props.pizzaObject.price + 3}</span>
+            <h3>{pizzaObject.name}</h3>
+            <p>{pizzaObject.ingredients}</p>
+            <span>{pizzaObject.soldOut ? 'SOLD OUT' : `$${pizzaObject.price}`}</span>
         </div>
     </div>)
     ;
@@ -86,13 +90,18 @@ function Menu(){
     return (
     <main className = "menu">
         <h2>Our Menu</h2>
-        {numPizzas > 0 ? (<ul className="pizzas">
+        {numPizzas > 0 ? (
+          <React.Fragment>
+          <p>Authentic Italian Pizza</p>
+          <ul className="pizzas">
             {
              pizzas.map(
               (pizza)=> <Pizza pizzaObject={pizza} key={pizza.name} />
               )
             };
-        </ul>) : <p>We're still working on our menu. Please come back later.</p>
+        </ul>
+        </React.Fragment>
+        ) : <p>We're still working on our menu. Please come back later.</p>
         }
     </main>);
 }
@@ -100,26 +109,38 @@ function Menu(){
 function Footer(){
     const hour = new Date().getHours();
     console.log(hour);
-    const openHour = 12;
-    const closeHour = 23;
+    const openHour = 10;
+    const closeHour = 22;
     const isOpen = hour >= openHour && hour <= closeHour;
     console.log(isOpen); 
     //if (hour >= openHour && hour <= closeHour) alert("We're currently open until 22:00. Come visit us or order online."); else alert("Sorry, we're closed. Come back between 12:00 and 22:00.");
 
-    if (!isOpen) return <footer className="footer"><p>Sorry, we're closed. Come back between 12:00 and 22:00.</p></footer>;
+   // if (!isOpen) return <footer className="footer"><p>Sorry, we're closed. Come back between 12:00 and 22:00.</p></footer>;
     return <footer className="footer">
-        {isOpen &&
-        <div className="order">
-         <p>
-           We're currently open until 22:00. Come visit us or order online.
-         </p>
-         <button className="btn">
-          Order
-         </button>
-         </div>
+        {isOpen ? 
+        <Order closeHour={closeHour} openHour={openHour}/>
+         : (
+         <p>Sorry, we're closed. Come back between {openHour}:00 and {closeHour}:00.</p>
+        )
          }
         </footer>;
     //return React.createElement("footer", null, "We 're currently open until 22:00. Come visit us or order online.");
+}
+type OrderProps = {
+  closeHour: number;
+  openHour?: number;
+};
+
+function Order({closeHour, openHour}: OrderProps){
+  return (
+    <div className="order">
+      <p>
+        We're currently open until {openHour} to {closeHour}:00. Come visit us or order online.
+      </p>
+      <button className="btn">
+        Order
+      </button>
+    </div>);
 }
 
 const root = ReactDOM.createRoot(document.getElementById("root")!);
